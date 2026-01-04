@@ -1,24 +1,23 @@
 import React from 'react';
 import { Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-interface TaskItemProps {
+interface Props {
   task: string;
   done: boolean;
   onToggle: () => void;
+  onLongPress: () => void;
 }
 
-const TaskItem: React.FC<TaskItemProps> = ({ task, done, onToggle }) => {
+export default function TaskItem({ task, done, onToggle, onLongPress }: Props) {
   return (
-    <TouchableOpacity onPress={onToggle} style={styles.container}>
-      <Text style={[styles.text, done && styles.doneText]}>{task}</Text>
+    <TouchableOpacity onPress={onToggle} onLongPress={onLongPress} style={styles.container}>
+      <Text style={[styles.text, done && styles.done]}>{task}</Text>
     </TouchableOpacity>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: { padding: 12, borderBottomWidth: 1, borderBottomColor: '#ccc' },
+  container: { padding: 14, borderBottomWidth: 1 },
   text: { fontSize: 18 },
-  doneText: { textDecorationLine: 'line-through', color: 'gray' },
+  done: { textDecorationLine: 'line-through', color: 'gray' },
 });
-
-export default TaskItem;
